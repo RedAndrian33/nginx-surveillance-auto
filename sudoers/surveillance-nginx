@@ -1,0 +1,1 @@
+red ALL=(ALL) NOPASSWD: /bin/systemctl restart nginx

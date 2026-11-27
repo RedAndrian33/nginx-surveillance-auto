@@ -1,0 +1,13 @@
+[Unit]
+Description=Mécanisme de surveillance et de relance automatique de Nginx
+After=network.target nginx.service
+
+[Service]
+Type=simple
+User=red
+ExecStart=/usr/local/bin/surveillance.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
