@@ -25,7 +25,7 @@ nginx-surveillance-auto/
 
 ## Installation rapide
 ```bash
-git clone https://github.com
+git clone https://github.com/RedAndrian33/nginx-surveillance-auto.git
 cd nginx-surveillance-auto
 sudo ./install.sh
 ```
