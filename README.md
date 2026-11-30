@@ -62,7 +62,7 @@ Une réponse HTTP valide, comme `200 OK`, indique que le serveur répond à la r
 Le journal permet de suivre les événements enregistrés par le mécanisme.
 
 ```bash
-tail -f /var/log/surveillance-nginx.log
+sudo tail -f /var/log/surveillance-nginx.log
 ```
 
 Il permet notamment d'observer les contrôles effectués, les anomalies détectées et les tentatives de relance.
