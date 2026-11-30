@@ -31,6 +31,7 @@ sudo ./install.sh
 ```
 
 
+
 ## Vérification et tests du mécanisme
 
 Après l'installation, plusieurs vérifications permettent de s'assurer que le mécanisme de surveillance fonctionne correctement.
@@ -39,10 +40,10 @@ Après l'installation, plusieurs vérifications permettent de s'assurer que le m
 
 La première étape consiste à vérifier que le service de surveillance et le serveur web Nginx sont actifs.
 
-  bash
+```bash
 systemctl status surveillance-nginx --no-pager
 systemctl status nginx --no-pager
-
+```
 
 Les deux services doivent être actifs avant de commencer les tests.
 
@@ -50,9 +51,9 @@ Les deux services doivent être actifs avant de commencer les tests.
 
 Une requête HTTP permet de vérifier que le serveur Nginx répond correctement.
 
-  bash
+```bash
 curl -I http://localhost
-
+```
 
 Une réponse HTTP valide, comme `200 OK`, indique que le serveur répond à la requête.
 
@@ -60,9 +61,9 @@ Une réponse HTTP valide, comme `200 OK`, indique que le serveur répond à la r
 
 Le journal permet de suivre les événements enregistrés par le mécanisme.
 
-  bash
+```bash
 tail -f /var/log/surveillance-nginx.log
-
+```
 
 Il permet notamment d'observer les contrôles effectués, les anomalies détectées et les tentatives de relance.
 
@@ -72,24 +73,24 @@ Ce test consiste à provoquer volontairement un arrêt du service Nginx afin de 
 
 Dans un premier terminal, afficher le journal de surveillance :
 
-  bash
+```bash
 tail -f /var/log/surveillance-nginx.log
-
+```
 
 Dans un second terminal, arrêter le service Nginx :
 
-bash
+```bash
 sudo systemctl stop nginx
-
+```
 
 Le mécanisme doit détecter l'indisponibilité du service et tenter de le relancer automatiquement.
 
 Le retour du service peut ensuite être vérifié avec les commandes suivantes :
 
-bash
+```bash
 systemctl is-active nginx
 curl -I http://localhost
-
+```
 
 Le test est considéré comme réussi lorsque le service Nginx est de nouveau actif et que le contrôle HTTP confirme son retour.
 
@@ -97,10 +98,11 @@ Le test est considéré comme réussi lorsque le service Nginx est de nouveau ac
 
 Après le test, consulter les dernières lignes du journal :
 
-  bash
+```bash
 tail -n 20 /var/log/surveillance-nginx.log
-
+```
 
 Les événements permettent de retracer le déroulement du test, depuis la détection de l'anomalie jusqu'à la vérification du retour du service.
 
 Les résultats des essais et les mesures temporelles obtenues sont présentés dans le mémoire de fin d'études.
+
